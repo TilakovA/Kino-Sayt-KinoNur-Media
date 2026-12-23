@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tungi poyezd — KinoNur</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="back">← Orqaga</a>
+    <a href="index.html" class="logo">Kino<span>Nur</span></a>
+  </header>
+
+  <main>
+    <!-- YouTube treyler qo'yish: <img> va <button> o'rniga shuni yozing:
+         <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
+    <div class="video">
+      <img src="images/tungi-poyezd.svg" alt="">
+      <button type="button" class="play" aria-label="Treylerni ko'rish" data-soon>▶</button>
+    </div>
+
+    <h1>Tungi poyezd</h1>
+    <p class="meta">Triller · 2026 · O'zbek tilida</p>
+
+    <div class="row">
+      <button type="button" class="btn" data-soon>Saqlash</button>
+      <button type="button" class="btn btn-ghost" data-soon>Ulashish</button>
+    </div>
+
+    <section>
+      <h2>Tavsif</h2>
+      <p>Tunda yo'lga chiqqan poyezddan bir yo'lovchi g'oyib bo'ladi. Konduktor tong otguncha bu sirni ochishi kerak.</p>
+      <p class="meta">Rejissyor: [ISM]<br>Davomiyligi: [VAQT]<br>Mamlakat: [MAMLAKAT]</p>
+    </section>
+
+    <section>
+      <h2>Qayerda ko'rish mumkin</h2>
+      <div class="placeholder">[Rasmiy platforma havolasi]</div>
+    </section>
+
+    <section>
+      <h2>O'xshash kinolar</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="images/shahar-siri.svg" alt="">
+          <h3>Shahar siri</h3>
+        </article>
+        <article class="card">
+          <img src="images/oxirgi-signal.svg" alt="">
+          <h3>Oxirgi signal</h3>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Izohlar</h2>
+      <form class="form" method="post">
+        <textarea name="izoh" rows="3" placeholder="Fikringizni yozing" aria-label="Izoh" required></textarea>
+        <button type="submit" class="btn btn-ghost">Yuborish</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

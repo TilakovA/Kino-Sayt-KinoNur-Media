@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin panel — KinoNur</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="back">← Orqaga</a>
+    <a href="index.html" class="logo">Kino<span>Nur</span></a>
+  </header>
+
+  <main>
+    <h1>Kino qo'shish</h1>
+
+    <form class="form" method="post">
+      <label>Kino nomi
+        <input type="text" name="nom" required>
+      </label>
+      <label>Bo'lim
+        <select name="bolim">
+          <option>Yangi chiqqanlar</option>
+          <option>Tarjima kinolar</option>
+          <option>Treylerlar</option>
+          <option>Tez kunda</option>
+        </select>
+      </label>
+      <label>Janr
+        <select name="janr">
+          <option>Jangari</option>
+          <option>Triller</option>
+          <option>Drama</option>
+          <option>Komediya</option>
+          <option>Fantastika</option>
+          <option>Multfilm</option>
+          <option>Sarguzasht</option>
+          <option>Detektiv</option>
+        </select>
+      </label>
+      <label>YouTube treyler havolasi
+        <input type="url" name="treyler" placeholder="https://">
+      </label>
+      <label>Tavsif
+        <textarea name="tavsif" rows="4"></textarea>
+      </label>
+      <label>Poster rasmi
+        <input type="file" name="poster" accept="image/*">
+      </label>
+      <label class="check">
+        <input type="checkbox" name="ruxsat" required>
+        Bu materialni joylashga ruxsatim bor
+      </label>
+      <button type="submit" class="btn">Saytga joylash</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
