@@ -27,6 +27,8 @@ const ICONS = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
+  send: '<path d="M21 4L3 11l6 2.5L18 7l-7 8v5l3-3.5 4 3z"/>',
+  mail: '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>',
 };
 const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -281,6 +283,22 @@ function renderContinue() {
   $('[data-rail="davom"]').innerHTML = items.map(resumeCard).join("");
 }
 
+/* ---------- Aloqa ---------- */
+function renderContact() {
+  const box = $("#aloqa");
+  if (!box) return;
+  // "@nom", "t.me/nom" yoki shunchaki "nom" yozilsa ham ishlaydi
+  const telegram = ALOQA.telegram.trim().replace(/^(https?:\/\/)?(t\.me\/|@)/, "");
+  const email = ALOQA.email.trim();
+  box.hidden = !telegram && !email;
+  box.innerHTML = `
+    <h2>Aloqa</h2>
+    <div class="actions">
+      ${telegram ? `<a class="btn btn-primary" href="https://t.me/${encodeURIComponent(telegram)}" target="_blank" rel="noopener">${icon("send")}<span>@${esc(telegram)}</span></a>` : ""}
+      ${email ? `<a class="btn btn-glass" href="mailto:${esc(email)}">${icon("mail")}<span>${esc(email)}</span></a>` : ""}
+    </div>`;
+}
+
 /* ---------- Bosh sahifa ---------- */
 function initHero(root) {
   const films = FILMS.filter((f) => f.hero);
@@ -355,6 +373,7 @@ function initHero(root) {
 function renderHome() {
   initHero($("#hero"));
   renderContinue();
+  renderContact();
 
   const rails = {
     yangi: FILMS.filter((f) => f.yangi).map(card),

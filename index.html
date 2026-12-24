@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#07070c">
   <meta name="apple-mobile-web-app-title" content="KinoNur">
+  <!-- Telegram va boshqa ilovalarda havola ko'rinishi -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KinoNur">
+  <meta property="og:title" content="KinoNur — treylerlar va tarjima kinolar">
+  <meta property="og:description" content="Treylerlar, yangi kinolar va tarjima kinolar bir joyda.">
+  <meta property="og:image" content="https://tilakova.github.io/Kino-Sayt-KinoNur-Media/images/ulashish.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://tilakova.github.io/Kino-Sayt-KinoNur-Media/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -12,7 +22,7 @@
   <title>KinoNur — treylerlar va tarjima kinolar</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-page="bosh">
 
@@ -69,10 +79,8 @@
             <h2>Biz haqimizda</h2>
             <p>KinoNur — treylerlar, kino yangiliklari va tarjima kinolar sayti.</p>
           </div>
-          <div>
-            <h2>Aloqa</h2>
-            <p>[Email yoki Telegram manzilingiz]</p>
-          </div>
+          <!-- Manzillar data.js dagi ALOQA dan olinadi -->
+          <div id="aloqa" hidden></div>
           <div>
             <h2>Mualliflik huquqi</h2>
             <p>Huquq egasi bo'lsangiz va e'tirozingiz bo'lsa, biz bilan bog'laning.</p>
@@ -84,7 +92,7 @@
     <noscript><p class="wrap">Saytni ko'rish uchun brauzerda JavaScript'ni yoqing.</p></noscript>
   </main>
 
-  <script src="data.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="data.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

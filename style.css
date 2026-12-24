@@ -676,6 +676,19 @@ h2 {
   gap: 22px;
 }
 
+.footer .actions .btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.footer .btn-primary {
+  color: var(--on-accent);
+}
+
+.footer .btn-glass {
+  color: var(--text);
+}
+
 /* ---------- Kino sahifasi ---------- */
 .backdrop {
   position: relative;

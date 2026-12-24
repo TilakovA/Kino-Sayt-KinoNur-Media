@@ -78,6 +78,12 @@ const FILMS = [
   },
 ];
 
+// Bosh sahifa pastidagi aloqa tugmalari. Bo'sh qolgani ko'rinmaydi.
+const ALOQA = {
+  telegram: "", // username, masalan "kinonur_uz"
+  email: "",
+};
+
 // "Hafta tanlovi" qatori: tartibni o'zingiz belgilaysiz
 const HAFTA = ["ikkinchi-quyosh", "tungi-poyezd", "shahar-siri", "oxirgi-signal", "oltin-vodiy"];
 
