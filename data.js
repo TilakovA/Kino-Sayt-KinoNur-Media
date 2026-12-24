@@ -80,8 +80,8 @@ const FILMS = [
 
 // Bosh sahifa pastidagi aloqa tugmalari. Bo'sh qolgani ko'rinmaydi.
 const ALOQA = {
-  telegram: "", // username, masalan "kinonur_uz"
-  email: "",
+  telegram: "KinoNur_Support",
+  email: "space.nebulix@gmail.com",
 };
 
 // "Hafta tanlovi" qatori: tartibni o'zingiz belgilaysiz
