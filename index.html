@@ -2,175 +2,80 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07070c">
+  <meta name="description" content="KinoNur: treylerlar, yangi kinolar va tarjima kinolar.">
   <title>KinoNur — treylerlar va tarjima kinolar</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
-
-  <!-- Header: logo va tugmalar -->
-  <header class="header">
-    <a href="index.html" class="logo">Kino<span>Nur</span></a>
-    <div class="header-icons">
-      <a href="qidiruv.html" class="icon-btn" aria-label="Qidirish">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
-        </svg>
-      </a>
-      <a href="profil.html" class="icon-btn" aria-label="Profil">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>
-        </svg>
-      </a>
-    </div>
-  </header>
+<body data-page="bosh">
 
   <main>
-    <!-- Katta treyler bloki -->
-    <section class="hero">
-      <div class="poster">
-        <img src="images/tungi-poyezd.svg" alt="Tungi poyezd posteri">
-        <span class="badge">YANGI TREYLER</span>
-      </div>
-      <h1>Tungi poyezd</h1>
-      <p class="meta">Triller · 2026 · O'zbek tilida</p>
-      <a href="film.html" class="btn">▶ Treylerni ko'rish</a>
-    </section>
+    <h1 class="sr-only">KinoNur: treylerlar va tarjima kinolar</h1>
 
-    <!-- Bo'lim tugmalari -->
-    <nav class="chips" aria-label="Bo'limlar">
-      <a href="#yangi" class="chip active">Yangi</a>
-      <a href="#tarjima" class="chip">Tarjima</a>
-      <a href="#treyler" class="chip">Treylerlar</a>
-      <a href="#janrlar" class="chip">Janrlar</a>
-      <a href="#tezkunda" class="chip">Tez kunda</a>
-      <a href="#yangiliklar" class="chip">Yangiliklar</a>
-    </nav>
+    <!-- Katta aylanuvchi treylerlar (script.js to'ldiradi) -->
+    <section class="hero" id="hero" aria-label="Tavsiya etilgan kinolar"></section>
 
-    <section id="yangi">
-      <h2>Yangi chiqqanlar</h2>
-      <div class="grid">
-        <article class="card">
-          <img src="images/oltin-vodiy.svg" alt="">
-          <h3>Oltin vodiy</h3>
-          <p>Sarguzasht · 2026</p>
-        </article>
-        <article class="card">
-          <img src="images/oxirgi-signal.svg" alt="">
-          <h3>Oxirgi signal</h3>
-          <p>Fantastika · 2026</p>
-        </article>
-        <article class="card">
-          <img src="images/qorli-dovon.svg" alt="">
-          <h3>Qorli dovon</h3>
-          <p>Drama · 2026</p>
-        </article>
-        <article class="card">
-          <img src="images/ikkinchi-quyosh.svg" alt="">
-          <h3>Ikkinchi quyosh</h3>
-          <p>Fantastika · 2026</p>
-        </article>
-      </div>
-    </section>
+    <div class="wrap">
+      <section class="section reveal" id="yangi">
+        <div class="section-head"><h2>Yangi chiqqanlar</h2><a href="qidiruv.html">Barchasi</a></div>
+        <div class="rail" data-rail="yangi"></div>
+      </section>
 
-    <section id="tarjima">
-      <h2>Tarjima kinolar</h2>
-      <article class="item">
-        <img src="images/sahro-sadosi.svg" alt="">
-        <div>
-          <h3>Sahro sadosi</h3>
-          <p>Drama · 2025</p>
-          <span class="lang">O'zbek tilida</span>
+      <section class="section reveal" id="hafta">
+        <div class="section-head"><h2>Hafta tanlovi</h2></div>
+        <div class="rail" data-rail="hafta"></div>
+      </section>
+
+      <section class="section reveal" id="treyler">
+        <div class="section-head"><h2>Treylerlar</h2></div>
+        <div class="rail" data-rail="treyler"></div>
+      </section>
+
+      <section class="section reveal" id="tarjima">
+        <div class="section-head"><h2>Tarjima kinolar</h2></div>
+        <div class="rail" data-rail="tarjima"></div>
+      </section>
+
+      <section class="section reveal" id="janrlar">
+        <h2>Janrlar</h2>
+        <div class="genres" id="janr-grid"></div>
+      </section>
+
+      <section class="section reveal" id="tezkunda">
+        <div class="section-head"><h2>Tez kunda</h2></div>
+        <div class="rail" data-rail="tezkunda"></div>
+      </section>
+
+      <section class="section reveal" id="yangiliklar">
+        <h2>Yangiliklar</h2>
+        <div class="news-list" id="news"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-grid">
+          <div>
+            <h2>Biz haqimizda</h2>
+            <p>KinoNur — treylerlar, kino yangiliklari va tarjima kinolar sayti.</p>
+          </div>
+          <div>
+            <h2>Aloqa</h2>
+            <p>[Email yoki Telegram manzilingiz]</p>
+          </div>
+          <div>
+            <h2>Mualliflik huquqi</h2>
+            <p>Huquq egasi bo'lsangiz va e'tirozingiz bo'lsa, biz bilan bog'laning.</p>
+          </div>
         </div>
-      </article>
-      <article class="item">
-        <img src="images/shahar-siri.svg" alt="">
-        <div>
-          <h3>Shahar siri</h3>
-          <p>Detektiv · 2025</p>
-          <span class="lang">O'zbek tilida</span>
-        </div>
-      </article>
-    </section>
+      </footer>
+    </div>
 
-    <section id="treyler">
-      <h2>Treylerlar</h2>
-      <div class="video">
-        <img src="images/dengiz-ortida.svg" alt="">
-        <button type="button" class="play" aria-label="Treylerni ko'rish" data-soon>▶</button>
-      </div>
-      <h3>Dengiz ortida — rasmiy treyler</h3>
-    </section>
-
-    <section id="janrlar">
-      <h2>Janrlar</h2>
-      <div class="grid genres">
-        <a href="qidiruv.html?janr=Jangari" class="genre">Jangari</a>
-        <a href="qidiruv.html?janr=Triller" class="genre">Triller</a>
-        <a href="qidiruv.html?janr=Drama" class="genre">Drama</a>
-        <a href="qidiruv.html?janr=Komediya" class="genre">Komediya</a>
-        <a href="qidiruv.html?janr=Fantastika" class="genre">Fantastika</a>
-        <a href="qidiruv.html?janr=Multfilm" class="genre">Multfilm</a>
-      </div>
-    </section>
-
-    <section id="tezkunda">
-      <h2>Tez kunda</h2>
-      <article class="soon">
-        <span class="date">15<br>yanvar</span>
-        <div>
-          <h3>Shimol yulduzi</h3>
-          <p>Sarguzasht</p>
-        </div>
-      </article>
-      <article class="soon">
-        <span class="date">2<br>fevral</span>
-        <div>
-          <h3>Qadimgi kalit</h3>
-          <p>Detektiv</p>
-        </div>
-      </article>
-    </section>
-
-    <section id="yangiliklar">
-      <h2>Yangiliklar</h2>
-      <article class="news">
-        <h3>"Tungi poyezd" treyleri qo'shildi</h3>
-        <p>O'zbek tilidagi treylerni endi saytda ko'rishingiz mumkin.</p>
-      </article>
-      <article class="news">
-        <h3>Janrlar bo'limi ochildi</h3>
-        <p>Kinolarni endi turi bo'yicha tez topasiz.</p>
-      </article>
-    </section>
-
-    <section id="biz">
-      <h2>Biz haqimizda</h2>
-      <p class="meta">KinoNur — treylerlar, kino yangiliklari va tarjima kinolar sayti.</p>
-    </section>
-
-    <section id="aloqa">
-      <h2>Aloqa</h2>
-      <p class="meta">[Email yoki Telegram manzilingiz]</p>
-    </section>
-
-    <section id="huquq">
-      <h2>Mualliflik huquqi</h2>
-      <p class="meta">Huquq egasi bo'lsangiz va e'tirozingiz bo'lsa, biz bilan bog'laning.</p>
-    </section>
+    <noscript><p class="wrap">Saytni ko'rish uchun brauzerda JavaScript'ni yoqing.</p></noscript>
   </main>
 
-  <footer class="footer">
-    <nav>
-      <a href="#biz">Biz haqimizda</a>
-      <a href="#aloqa">Aloqa</a>
-      <a href="#">Telegram kanal</a> <!-- kanal havolasini shu yerga yozing -->
-      <a href="#huquq">Mualliflik huquqi</a>
-    </nav>
-    <p>KinoNur · Treylerlar, yangiliklar va tarjima kinolar</p>
-  </footer>
-
-  <script src="script.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

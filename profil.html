@@ -2,40 +2,40 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07070c">
   <title>Profil — KinoNur</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body data-page="profil">
 
-  <header class="header">
-    <a href="index.html" class="back">← Orqaga</a>
-    <a href="index.html" class="logo">Kino<span>Nur</span></a>
-  </header>
+  <main class="wrap page">
+    <section id="saqlangan" class="section">
+      <h1>Saqlanganlar</h1>
+      <div class="grid" id="saved-grid"></div>
+      <div class="panel empty" id="saved-empty" hidden>
+        <p>Hozircha bo'sh. Yoqqan kinoni "Saqlash" tugmasi bilan qo'shing.</p>
+        <a class="btn btn-primary" href="index.html">Kinolarni ko'rish</a>
+      </div>
+    </section>
 
-  <main>
-    <section>
-      <h1>Kirish</h1>
-      <form class="form" method="post">
+    <section class="section narrow">
+      <h2>Kirish</h2>
+      <form class="form panel" method="post" data-msg="Kirish keyingi bosqichda ulanadi">
         <label>Email
           <input type="email" name="email" autocomplete="email" required>
         </label>
         <label>Parol
           <input type="password" name="parol" autocomplete="current-password" required>
         </label>
-        <button type="submit" class="btn">Kirish</button>
+        <button type="submit" class="btn btn-primary">Kirish</button>
       </form>
-      <button type="button" class="link-btn" data-soon>Ro'yxatdan o'tish</button>
-    </section>
-
-    <section>
-      <h2>Saqlanganlar</h2>
-      <a href="film.html" class="saved">Tungi poyezd <span>Triller</span></a>
-      <div class="saved">Qorli dovon <span>Drama</span></div>
+      <button type="button" class="link-btn" data-soon="Ro'yxatdan o'tish keyingi bosqichda ulanadi">Ro'yxatdan o'tish</button>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

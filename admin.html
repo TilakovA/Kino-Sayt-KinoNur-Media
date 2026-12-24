@@ -2,63 +2,63 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07070c">
   <meta name="robots" content="noindex">
   <title>Admin panel — KinoNur</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body data-page="admin">
 
-  <header class="header">
-    <a href="index.html" class="back">← Orqaga</a>
-    <a href="index.html" class="logo">Kino<span>Nur</span></a>
-  </header>
-
-  <main>
+  <main class="wrap page narrow">
     <h1>Kino qo'shish</h1>
+    <p class="panel muted">Bu forma hozircha hech narsa saqlamaydi. Kino qo'shish uchun <b>data.js</b> faylini o'zgartiring.</p>
 
-    <form class="form" method="post">
-      <label>Kino nomi
-        <input type="text" name="nom" required>
-      </label>
-      <label>Bo'lim
-        <select name="bolim">
-          <option>Yangi chiqqanlar</option>
-          <option>Tarjima kinolar</option>
-          <option>Treylerlar</option>
-          <option>Tez kunda</option>
-        </select>
-      </label>
-      <label>Janr
-        <select name="janr">
-          <option>Jangari</option>
-          <option>Triller</option>
-          <option>Drama</option>
-          <option>Komediya</option>
-          <option>Fantastika</option>
-          <option>Multfilm</option>
-          <option>Sarguzasht</option>
-          <option>Detektiv</option>
-        </select>
-      </label>
-      <label>YouTube treyler havolasi
-        <input type="url" name="treyler" placeholder="https://">
-      </label>
-      <label>Tavsif
-        <textarea name="tavsif" rows="4"></textarea>
-      </label>
-      <label>Poster rasmi
-        <input type="file" name="poster" accept="image/*">
-      </label>
-      <label class="check">
-        <input type="checkbox" name="ruxsat" required>
-        Bu materialni joylashga ruxsatim bor
-      </label>
-      <button type="submit" class="btn">Saytga joylash</button>
-    </form>
+    <section class="section">
+      <form class="form panel" method="post" data-msg="Saqlash backend ulangach ishlaydi">
+        <label>Kino nomi
+          <input type="text" name="nom" required>
+        </label>
+        <label>Bo'lim
+          <select name="bolim">
+            <option>Yangi chiqqanlar</option>
+            <option>Tarjima kinolar</option>
+            <option>Treylerlar</option>
+            <option>Tez kunda</option>
+          </select>
+        </label>
+        <label>Janr
+          <select name="janr">
+            <option>Jangari</option>
+            <option>Triller</option>
+            <option>Drama</option>
+            <option>Komediya</option>
+            <option>Fantastika</option>
+            <option>Multfilm</option>
+            <option>Sarguzasht</option>
+            <option>Detektiv</option>
+          </select>
+        </label>
+        <label>YouTube treyler havolasi
+          <input type="url" name="treyler" placeholder="https://">
+        </label>
+        <label>Tavsif
+          <textarea name="tavsif" rows="4"></textarea>
+        </label>
+        <label>Poster rasmi
+          <input type="file" name="poster" accept="image/*">
+        </label>
+        <label class="check">
+          <input type="checkbox" name="ruxsat" required>
+          Bu materialni joylashga ruxsatim bor
+        </label>
+        <button type="submit" class="btn btn-primary">Saytga joylash</button>
+      </form>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

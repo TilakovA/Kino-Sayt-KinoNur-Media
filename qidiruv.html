@@ -2,69 +2,28 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07070c">
   <title>Qidiruv — KinoNur</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body data-page="qidiruv">
 
-  <header class="header">
-    <a href="index.html" class="back">← Orqaga</a>
-    <a href="index.html" class="logo">Kino<span>Nur</span></a>
-  </header>
-
-  <main>
+  <main class="wrap page">
     <h1>Qidiruv</h1>
-    <input type="search" id="qidiruv" placeholder="Kino nomini yozing" aria-label="Kino qidirish">
 
-    <div class="chips">
-      <button type="button" class="chip" data-janr-btn="Hammasi">Hammasi</button>
-      <button type="button" class="chip" data-janr-btn="Jangari">Jangari</button>
-      <button type="button" class="chip" data-janr-btn="Triller">Triller</button>
-      <button type="button" class="chip" data-janr-btn="Drama">Drama</button>
-      <button type="button" class="chip" data-janr-btn="Komediya">Komediya</button>
-      <button type="button" class="chip" data-janr-btn="Fantastika">Fantastika</button>
-      <button type="button" class="chip" data-janr-btn="Multfilm">Multfilm</button>
-      <button type="button" class="chip" data-janr-btn="Sarguzasht">Sarguzasht</button>
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="qidiruv" placeholder="Kino nomini yozing" aria-label="Kino qidirish" autocomplete="off">
     </div>
 
-    <div class="grid" id="natijalar">
-      <article class="card" data-janr="Triller">
-        <img src="images/tungi-poyezd.svg" alt="">
-        <h3>Tungi poyezd</h3>
-        <p>Triller</p>
-      </article>
-      <article class="card" data-janr="Sarguzasht">
-        <img src="images/oltin-vodiy.svg" alt="">
-        <h3>Oltin vodiy</h3>
-        <p>Sarguzasht</p>
-      </article>
-      <article class="card" data-janr="Fantastika">
-        <img src="images/oxirgi-signal.svg" alt="">
-        <h3>Oxirgi signal</h3>
-        <p>Fantastika</p>
-      </article>
-      <article class="card" data-janr="Drama">
-        <img src="images/qorli-dovon.svg" alt="">
-        <h3>Qorli dovon</h3>
-        <p>Drama</p>
-      </article>
-      <article class="card" data-janr="Drama">
-        <img src="images/sahro-sadosi.svg" alt="">
-        <h3>Sahro sadosi</h3>
-        <p>Drama</p>
-      </article>
-      <article class="card" data-janr="Fantastika">
-        <img src="images/ikkinchi-quyosh.svg" alt="">
-        <h3>Ikkinchi quyosh</h3>
-        <p>Fantastika</p>
-      </article>
-    </div>
-
-    <p class="meta" id="bosh" hidden>Hech narsa topilmadi.</p>
+    <div class="chips" id="janrlar" role="group" aria-label="Janrlar"></div>
+    <p class="count" id="soni" aria-live="polite"></p>
+    <div class="grid" id="natijalar"></div>
   </main>
 
-  <script src="script.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
