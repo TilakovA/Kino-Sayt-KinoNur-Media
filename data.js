@@ -8,25 +8,37 @@
    2. Pastdagi FILMS ro'yxatiga bitta { ... } qo'shing.
       id rasm nomi bilan bir xil bo'lishi shart.
    3. youtube: treyler havolasidagi "v=" dan keyingi qism.
+   4. video: kinoning o'zi (faqat tarqatish huquqi bor kinolar).
+        video: { 1080: "havola.mp4", 720: "havola.mp4", 480: "havola.mp4" }
+      Bitta sifat bo'lsa ham ishlaydi. video bo'lmasa "Ko'rish" tugmasi chiqmaydi.
+      Katta fayllarni GitHub'ga yuklamang (chegara 100 MB), video xizmatidan
+      olingan to'g'ridan-to'g'ri .mp4 havolasini yozing.
    ========================================================== */
 
 // Namuna video: Sintel © Blender Foundation (CC BY 3.0)
 const DEMO_VIDEO = "eRsGyueVLvQ";
 
+// Namuna kino: pleyerni sinash uchun 1 daqiqalik video
+const DEMO_FILM = {
+  1080: "videos/namuna-1080.mp4",
+  720: "videos/namuna-720.mp4",
+  480: "videos/namuna-480.mp4",
+};
+
 const FILMS = [
   {
     id: "tungi-poyezd", nom: "Tungi poyezd", janr: "Triller", yil: 2026,
-    til: "O'zbek tilida", yangi: true, tarjima: true, hero: true, youtube: DEMO_VIDEO,
+    til: "O'zbek tilida", yangi: true, tarjima: true, hero: true, video: DEMO_FILM, youtube: DEMO_VIDEO,
     tavsif: "Tunda yo'lga chiqqan poyezddan bir yo'lovchi g'oyib bo'ladi. Konduktor tong otguncha bu sirni ochishi kerak.",
   },
   {
     id: "ikkinchi-quyosh", nom: "Ikkinchi quyosh", janr: "Fantastika", yil: 2026,
-    til: "O'zbek tilida", yangi: true, tarjima: true, hero: true, youtube: DEMO_VIDEO,
+    til: "O'zbek tilida", yangi: true, tarjima: true, hero: true, video: DEMO_FILM, youtube: DEMO_VIDEO,
     tavsif: "Osmonda ikkinchi quyosh paydo bo'lgan kuni yosh tadqiqotchi uning qayerdan kelganini izlab yo'lga chiqadi.",
   },
   {
     id: "oltin-vodiy", nom: "Oltin vodiy", janr: "Sarguzasht", yil: 2026,
-    til: "O'zbek tilida", yangi: true, tarjima: true, hero: true, youtube: DEMO_VIDEO,
+    til: "O'zbek tilida", yangi: true, tarjima: true, hero: true, video: DEMO_FILM, youtube: DEMO_VIDEO,
     tavsif: "Eski xaritani topgan sayyoh bobosi aytib bergan afsonaviy vodiyni qidirib ketadi.",
   },
   {
@@ -36,17 +48,17 @@ const FILMS = [
   },
   {
     id: "qorli-dovon", nom: "Qorli dovon", janr: "Drama", yil: 2026,
-    til: "O'zbek tilida", yangi: true, tarjima: true, youtube: DEMO_VIDEO,
+    til: "O'zbek tilida", yangi: true, tarjima: true, video: DEMO_FILM, youtube: DEMO_VIDEO,
     tavsif: "Ikki aka-uka yillar o'tib uchrashadi va qor bosgan dovondan birga o'tishga majbur bo'ladi.",
   },
   {
     id: "sahro-sadosi", nom: "Sahro sadosi", janr: "Drama", yil: 2025,
-    til: "O'zbek tilida", tarjima: true, youtube: "",
+    til: "O'zbek tilida", tarjima: true, video: DEMO_FILM, youtube: "",
     tavsif: "Karvon bilan yo'lga chiqqan yigit sahroda o'zi qidirmagan javoblarni topadi.",
   },
   {
     id: "shahar-siri", nom: "Shahar siri", janr: "Detektiv", yil: 2025,
-    til: "O'zbek tilida", tarjima: true, youtube: DEMO_VIDEO,
+    til: "O'zbek tilida", tarjima: true, video: DEMO_FILM, youtube: DEMO_VIDEO,
     tavsif: "Yomg'irli tunda izsiz yo'qolgan rassomni qidirayotgan tergovchi shaharning yashirin yuzini ko'radi.",
   },
   {

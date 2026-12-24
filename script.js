@@ -10,6 +10,7 @@ const esc = (text) =>
 const byId = (id) => FILMS.find((film) => film.id === id);
 const art = (film, kind = "") => `images/${film.id}${kind}.webp`;
 const filmLink = (film) => `film.html?id=${encodeURIComponent(film.id)}`;
+const watchLink = (film) => `tomosha.html?id=${encodeURIComponent(film.id)}`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = window.matchMedia("(hover: hover)");
 
@@ -65,6 +66,49 @@ function paintSaveButtons() {
     button.setAttribute("aria-pressed", on);
     button.innerHTML = `${icon(on ? "check" : "plus")}<span>${on ? "Saqlandi" : "Saqlash"}</span>`;
   });
+}
+
+/* ---------- Davom ettirish: qayerda to'xtagani ---------- */
+const PROGRESS_KEY = "kinonur:davom";
+
+function loadProgress() {
+  try {
+    const data = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+    return data && typeof data === "object" ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeProgress(data) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+  } catch {
+    /* xotira yopiq bo'lsa, davom ettirish ishlamaydi */
+  }
+}
+
+// Boshida va oxirida to'xtalgan bo'lsa, eslab qolinmaydi
+function saveProgress(id, time, duration) {
+  if (!Number.isFinite(duration) || duration <= 0) return;
+  const data = loadProgress();
+  if (time < 5 || time > duration * 0.95) delete data[id];
+  else data[id] = { t: Math.floor(time), d: Math.floor(duration), at: Date.now() };
+  writeProgress(data);
+}
+
+function forgetProgress(id) {
+  const data = loadProgress();
+  delete data[id];
+  writeProgress(data);
+}
+
+function clock(seconds) {
+  const total = Math.max(0, Math.floor(seconds));
+  const h = Math.floor(total / 3600);
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  const s = String(total % 60).padStart(2, "0");
+  return h ? `${h}:${m}:${s}` : `${m}:${s}`;
 }
 
 /* ---------- Qisqa xabar (toast) ---------- */
@@ -137,7 +181,7 @@ function renderChrome() {
   const header = document.createElement("header");
   header.className = "topbar";
   header.innerHTML = `
-    ${page === "film" || page === "admin" ? `<a class="round" href="index.html" data-back aria-label="Orqaga">${icon("left")}</a>` : ""}
+    ${["film", "tomosha", "admin"].includes(page) ? `<a class="round" href="index.html" data-back aria-label="Orqaga">${icon("left")}</a>` : ""}
     <a class="logo" href="index.html">Kino<span>Nur</span></a>
     <nav class="topnav" aria-label="Asosiy menyu">
       ${links.map((l) => `<a href="${l.href}" data-nav="${l.key}">${l.label}</a>`).join("")}
@@ -207,6 +251,34 @@ function picture(film, eager) {
       <source media="(min-width: 760px)" srcset="${art(film, "-wide")}">
       <img src="${art(film, "-tall")}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
     </picture>`;
+}
+
+function resumeCard([id, spot]) {
+  const film = byId(id);
+  const percent = Math.min(100, Math.round((spot.t / spot.d) * 100));
+  return `
+    <div class="resume-card">
+      <a href="${watchLink(film)}">
+        <span class="trailer-art">
+          <img src="${art(film, "-wide")}" alt="" width="1600" height="900" loading="lazy">
+          <span class="play-dot">${icon("play")}</span>
+          <span class="bar"><i style="width:${percent}%"></i></span>
+        </span>
+        <span class="card-title">${esc(film.nom)}</span>
+        <span class="card-meta">${clock(spot.d - spot.t)} qoldi</span>
+      </a>
+      <button type="button" class="round forget" data-forget="${film.id}" aria-label="${esc(film.nom)}: ro'yxatdan olib tashlash">${icon("close")}</button>
+    </div>`;
+}
+
+function renderContinue() {
+  const section = $("#davom");
+  if (!section) return;
+  const items = Object.entries(loadProgress())
+    .filter(([id, spot]) => byId(id)?.video && spot?.d > 0 && spot.t >= 0)
+    .sort((a, b) => b[1].at - a[1].at);
+  section.hidden = items.length === 0;
+  $('[data-rail="davom"]').innerHTML = items.map(resumeCard).join("");
 }
 
 /* ---------- Bosh sahifa ---------- */
@@ -282,6 +354,7 @@ function initHero(root) {
 
 function renderHome() {
   initHero($("#hero"));
+  renderContinue();
 
   const rails = {
     yangi: FILMS.filter((f) => f.yangi).map(card),
@@ -346,6 +419,11 @@ function renderFilm() {
     ...FILMS.filter((f) => f.id !== film.id && f.janr !== film.janr),
   ].slice(0, 6);
 
+  const spot = film.video ? loadProgress()[film.id] : null;
+  const watch = film.video
+    ? `<a class="btn btn-primary" href="${watchLink(film)}">${icon("play")}<span>${spot ? `Davom ettirish ${clock(spot.t)}` : "Ko'rish"}</span></a>`
+    : "";
+
   root.innerHTML = `
     <section class="backdrop">${picture(film, true)}</section>
     <div class="wrap film-body">
@@ -357,16 +435,18 @@ function renderFilm() {
         ${film.til ? `<li>${esc(film.til)}</li>` : ""}
       </ul>
       <div class="actions">
-        ${film.youtube ? `<button type="button" class="btn btn-primary" data-play="${film.id}">${icon("play")}<span>Treylerni ko'rish</span></button>` : ""}
+        ${watch}
+        ${film.youtube ? `<button type="button" class="btn ${film.video ? "btn-glass" : "btn-primary"}" data-play="${film.id}">${icon("play")}<span>${film.video ? "Treyler" : "Treylerni ko'rish"}</span></button>` : ""}
         <button type="button" class="btn btn-glass" data-save="${film.id}"></button>
         <button type="button" class="btn btn-glass" data-share="${film.id}">${icon("share")}<span>Ulashish</span></button>
       </div>
       <p class="lead">${esc(film.tavsif)}</p>
 
+      ${film.video ? "" : `
       <section class="section">
         <h2>Qayerda ko'rish mumkin</h2>
         <p class="panel muted">Rasmiy platforma havolasi tez orada qo'shiladi.</p>
-      </section>
+      </section>`}
 
       <section class="section">
         <div class="section-head"><h2>O'xshash kinolar</h2></div>
@@ -444,14 +524,47 @@ function initReveal() {
   items.forEach((el) => observer.observe(el));
 }
 
+/* ---------- Telefonga o'rnatish ---------- */
+let installEvent;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  const button = $("#install");
+  if (!button) return;
+  event.preventDefault();
+  installEvent = event;
+  button.hidden = false;
+});
+
+$("#install")?.addEventListener("click", async (event) => {
+  event.currentTarget.hidden = true;
+  await installEvent?.prompt();
+});
+
+// "Orqaga" bilan qaytilganda ro'yxatlar yangilansin
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  saved = loadSaved();
+  paintSaveButtons();
+  renderSaved();
+  renderContinue();
+  if (document.body.dataset.page === "film") {
+    renderFilm();
+    paintSaveButtons();
+  }
+});
+
 /* ---------- Umumiy bosishlar va formalar ---------- */
 document.addEventListener("click", (event) => {
-  const target = event.target.closest("[data-play], [data-save], [data-share], [data-soon], [data-back]");
+  const target = event.target.closest("[data-play], [data-save], [data-share], [data-soon], [data-back], [data-forget]");
   if (!target) return;
-  const { play, save, share: shareId, soon } = target.dataset;
+  const { play, save, share: shareId, soon, forget } = target.dataset;
 
   if (play) openPlayer(byId(play));
   else if (save) toggleSave(save);
+  else if (forget) {
+    forgetProgress(forget);
+    renderContinue();
+  }
   else if (shareId) share(byId(shareId));
   else if (soon !== undefined) toast(soon || "Bu funksiya keyingi bosqichda ishlaydi");
   else if (target.hasAttribute("data-back") && document.referrer.startsWith(location.origin) && history.length > 1) {

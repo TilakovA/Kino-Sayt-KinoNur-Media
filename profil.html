@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#07070c">
+  <meta name="apple-mobile-web-app-title" content="KinoNur">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-180.png">
   <title>Profil — KinoNur</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-page="profil">
 
@@ -33,9 +37,18 @@
       </form>
       <button type="button" class="link-btn" data-soon="Ro'yxatdan o'tish keyingi bosqichda ulanadi">Ro'yxatdan o'tish</button>
     </section>
+
+    <section class="section narrow">
+      <h2>Telefonga o'rnatish</h2>
+      <div class="panel install">
+        <p class="muted"><strong>Android:</strong> Chrome menyusi (⋮), keyin "Bosh ekranga qo'shish".</p>
+        <p class="muted"><strong>iPhone:</strong> Safari'da "Ulashish", keyin "Bosh ekranga".</p>
+        <button type="button" class="btn btn-primary" id="install" hidden>O'rnatish</button>
+      </div>
+    </section>
   </main>
 
-  <script src="data.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

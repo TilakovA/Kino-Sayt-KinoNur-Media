@@ -986,6 +986,152 @@ textarea:focus {
   transform: none;
 }
 
+/* ---------- Davom ettirish qatori ---------- */
+.resume-card {
+  position: relative;
+  width: clamp(230px, 68vw, 320px);
+}
+
+.resume-card a {
+  display: flex;
+  flex-direction: column;
+}
+
+.bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.forget {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* ---------- Tomosha sahifasi ---------- */
+.watch {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1040px;
+}
+
+.watch > .section {
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.screen {
+  position: relative;
+  margin: 0 calc(var(--pad) * -1);
+  background: #000;
+}
+
+.screen video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 84px);
+}
+
+.screen-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(7, 7, 12, 0.92);
+  text-align: center;
+}
+
+.watch .watch-title h1 {
+  margin: 0;
+  font-size: clamp(22px, 5.6vw, 32px);
+}
+
+.resumed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  font-weight: 700;
+}
+
+.resumed .btn.small {
+  width: auto;
+  padding: 0 16px;
+}
+
+.skips {
+  display: flex;
+  gap: 10px;
+}
+
+.skips .btn {
+  flex: 1;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.option h2 {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.segment {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.segment button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.segment button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.install {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 /* ---------- Sichqoncha bilan ---------- */
 @media (hover: hover) {
   .card:hover .card-art {
@@ -1107,6 +1253,12 @@ textarea:focus {
   .toast {
     bottom: 32px;
   }
+
+  .screen {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
 }
 
 @media (min-width: 760px) and (hover: hover) {
@@ -1145,9 +1297,20 @@ textarea:focus {
   .film-body .actions .btn-primary {
     flex-basis: 100%;
   }
+
+  .watch .actions .btn {
+    flex: 1 1 auto;
+    padding: 0 12px;
+    font-size: 14px;
+  }
 }
 
 @media (max-width: 359px) {
+  .skips .btn {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
   .slide-body [data-save] span {
     position: absolute;
     width: 1px;
