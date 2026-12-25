@@ -3,66 +3,278 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#07070c">
-  <meta name="apple-mobile-web-app-title" content="KinoNur">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/apple-180.png">
+  <meta name="theme-color" content="#0a0620">
   <meta name="robots" content="noindex">
-  <title>Admin panel — KinoNur</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=6">
+  <title>Admin panel — KinoNur Media</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+  <link rel="stylesheet" href="admin.css?v=7">
 </head>
-<body data-page="admin">
+<body>
 
-  <main class="wrap page narrow">
-    <h1>Kino qo'shish</h1>
-    <p class="panel muted">Bu forma hozircha hech narsa saqlamaydi. Kino qo'shish uchun <b>data.js</b> faylini o'zgartiring.</p>
+<div class="app" id="app" hidden>
 
-    <section class="section">
-      <form class="form panel" method="post" data-msg="Saqlash backend ulangach ishlaydi">
-        <label>Kino nomi
-          <input type="text" name="nom" required>
-        </label>
-        <label>Bo'lim
-          <select name="bolim">
-            <option>Yangi chiqqanlar</option>
-            <option>Tarjima kinolar</option>
-            <option>Treylerlar</option>
-            <option>Tez kunda</option>
-          </select>
-        </label>
-        <label>Janr
-          <select name="janr">
-            <option>Jangari</option>
-            <option>Triller</option>
-            <option>Drama</option>
-            <option>Komediya</option>
-            <option>Fantastika</option>
-            <option>Multfilm</option>
-            <option>Sarguzasht</option>
-            <option>Detektiv</option>
-          </select>
-        </label>
-        <label>YouTube treyler havolasi
-          <input type="url" name="treyler" placeholder="https://">
-        </label>
-        <label>Tavsif
-          <textarea name="tavsif" rows="4"></textarea>
-        </label>
-        <label>Poster rasmi
-          <input type="file" name="poster" accept="image/*">
-        </label>
-        <label class="check">
-          <input type="checkbox" name="ruxsat" required>
-          Bu materialni joylashga ruxsatim bor
-        </label>
-        <button type="submit" class="btn btn-primary">Saytga joylash</button>
-      </form>
-    </section>
-  </main>
+  <aside class="side" id="side" aria-label="Menyu">
+    <div class="brand">
+      <svg viewBox="0 0 64 72" aria-hidden="true">
+        <defs><linearGradient id="logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+        <path d="M6 10c0-6 6-9 11-6l38 24c6 4 6 12 0 16L17 68c-5 3-11 0-11-6z M20 25v22l18-11z" fill="url(#logo)" fill-rule="evenodd"/>
+      </svg>
+      <b>KinoNur<br><span>Media</span></b>
+    </div>
+    <span class="version">Admin Panel v1.0</span>
 
-  <script src="data.js?v=6"></script>
-  <script src="script.js?v=6"></script>
+    <nav class="nav">
+      <a href="#dashboard" data-route="dashboard"><i data-icon="home"></i>Dashboard</a>
+      <a href="#qoshish" data-route="qoshish"><i data-icon="plus"></i>Kino qo'shish</a>
+      <a href="#royxat" data-route="royxat"><i data-icon="film"></i>Kinolar ro'yxati</a>
+      <a href="#yuklamalar" data-route="yuklamalar"><i data-icon="cloud"></i>Yuklamalar<span class="count" id="upload-badge" hidden></span></a>
+      <a href="#sozlamalar" data-route="sozlamalar"><i data-icon="gear"></i>Sozlamalar</a>
+      <a href="#profil" data-route="profil"><i data-icon="user"></i>Profil</a>
+      <hr>
+      <a href="index.html" target="_blank" rel="noopener"><i data-icon="screen"></i>Saytga o'tish<i class="end" data-icon="external"></i></a>
+    </nav>
+
+    <button type="button" class="premium" data-action="about">
+      <strong><span aria-hidden="true">👑</span> KinoNur Media</strong>
+      <em>Premium Panel</em>
+      <small>Birinchi tanlov kino sayti</small>
+    </button>
+    <div class="planet" aria-hidden="true"></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main">
+    <header class="top">
+      <button type="button" class="icon-btn burger" id="burger" aria-label="Menyu" aria-expanded="false"><i data-icon="menu"></i></button>
+      <label class="search">
+        <i data-icon="search"></i>
+        <input type="search" id="top-search" placeholder="Kinolarni qidirish..." aria-label="Kinolarni qidirish" autocomplete="off">
+      </label>
+      <div class="top-right">
+        <button type="button" class="bell" id="bell" aria-label="Xabarnomalar" aria-haspopup="true"><i data-icon="bell"></i><span class="count" id="bell-badge" hidden></span></button>
+        <span class="vline"></span>
+        <button type="button" class="user" id="user-btn" aria-haspopup="true">
+          <span class="avatar" id="avatar">A</span>
+          <span class="who"><b id="user-name">Admin</b><small id="user-status">Online</small></span>
+          <i data-icon="down"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <p class="notice" id="mode-note" hidden><i data-icon="info"></i><span><b>Sinov rejimi:</b> o'zgarishlar faqat shu brauzerda saqlanadi. <a href="#sozlamalar">Supabase'ni ulash</a></span></p>
+
+      <section class="hello" data-views="dashboard">
+        <div>
+          <h1><span aria-hidden="true">👋</span> Salom, <span id="hello-name">Admin</span>!</h1>
+          <p>KinoNur Media admin paneliga xush kelibsiz!</p>
+        </div>
+        <div class="now">
+          <span><i data-icon="calendar"></i><time id="today"></time></span>
+          <span><i data-icon="clock"></i><time id="clock"></time></span>
+        </div>
+        <div class="motto" aria-hidden="true">
+          <p>Yaxshi kinolar,<br>yaxshi kayfiyat! ♡</p>
+          <svg viewBox="0 0 150 100">
+            <g transform="rotate(-14 105 46)">
+              <rect x="62" y="36" width="80" height="52" rx="5" fill="#1d1145" stroke="#8b5cf6" stroke-width="2"/>
+              <rect x="62" y="20" width="80" height="13" rx="3" fill="#8b5cf6"/>
+              <path d="M74 20l-9 13M94 20l-9 13M114 20l-9 13M134 20l-9 13" stroke="#1d1145" stroke-width="6"/>
+              <path d="M70 52h62M70 64h48M70 76h56" stroke="#4c2d99" stroke-width="3"/>
+            </g>
+            <circle cx="40" cy="62" r="33" fill="#2b1a66" stroke="#a78bfa" stroke-width="3"/>
+            <g fill="#0a0620"><circle cx="40" cy="43" r="8"/><circle cx="58" cy="56" r="8"/><circle cx="51" cy="78" r="8"/><circle cx="29" cy="78" r="8"/><circle cx="22" cy="56" r="8"/><circle cx="40" cy="62" r="4"/></g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stats" data-views="dashboard" aria-label="Ko'rsatkichlar">
+        <article class="card stat violet">
+          <span class="stat-icon"><i data-icon="reel"></i></span>
+          <div><p>Jami kinolar</p><strong id="stat-total">0</strong><em id="stat-total-up"></em></div>
+          <svg class="spark" id="spark-total" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+        <article class="card stat pink">
+          <span class="stat-icon"><i data-icon="star"></i></span>
+          <div><p>Yangi kinolar</p><strong id="stat-new">0</strong><em id="stat-new-up"></em></div>
+          <svg class="spark" id="spark-new" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+        <article class="card stat blue">
+          <span class="stat-icon"><i data-icon="database"></i></span>
+          <div class="wide"><p>Saqlash hajmi</p><strong id="stat-size">0 MB</strong><small>/ 1 GB</small>
+            <span class="meter"><span id="stat-size-bar"></span></span></div>
+        </article>
+        <article class="card stat green" id="server-card">
+          <span class="stat-icon"><i data-icon="check"></i></span>
+          <div><p>Server holati</p><strong id="server-state">...</strong><small id="server-text">Tekshirilmoqda</small></div>
+        </article>
+      </section>
+
+      <div class="row-main" data-views="dashboard qoshish royxat">
+        <section class="card form-card" id="form-card" data-views="dashboard qoshish">
+          <header class="card-head">
+            <h2><i data-icon="clapper"></i><span id="form-title">Yangi kino qo'shish</span></h2>
+            <button type="button" class="chip-btn" data-action="sample">Namuna forma</button>
+          </header>
+
+          <form id="film-form" novalidate autocomplete="off">
+            <div class="grid-3">
+              <label class="field name">
+                <span>Kino nomi <b>*</b></span>
+                <input type="text" name="nom" maxlength="200" placeholder="Masalan: Insonlar Orzusi">
+                <small class="error"></small>
+              </label>
+              <label class="field">
+                <span>Janr <b>*</b></span>
+                <span class="control"><i data-icon="film"></i><select name="janr"></select></span>
+                <small class="error"></small>
+              </label>
+              <label class="field">
+                <span>Yil <b>*</b></span>
+                <span class="control"><i data-icon="calendar"></i><input type="number" name="yil" min="1888" max="2100" inputmode="numeric"></span>
+                <small class="error"></small>
+              </label>
+              <label class="field">
+                <span>Til <b>*</b></span>
+                <span class="control"><i data-icon="globe"></i><select name="til"></select></span>
+                <small class="error"></small>
+              </label>
+              <label class="field">
+                <span>Davomiyligi</span>
+                <span class="control"><i data-icon="clock"></i><input type="number" name="davomiyligi" min="1" max="1000" inputmode="numeric" placeholder="120"><em>daqiqa</em></span>
+                <small class="error"></small>
+              </label>
+              <label class="field">
+                <span>Holati</span>
+                <span class="control"><i class="dot" id="status-dot"></i><select name="holat">
+                  <option value="aktiv">Aktiv</option>
+                  <option value="tez-kunda">Tez kunda</option>
+                  <option value="qoralama">Qoralama</option>
+                </select></span>
+                <small class="error"></small>
+              </label>
+            </div>
+
+            <div class="field" id="desc-field">
+              <span id="desc-label">Tavsif <b>*</b></span>
+              <div class="editor">
+                <div class="toolbar" role="toolbar" aria-label="Matn bezagi">
+                  <button type="button" data-cmd="bold" title="Qalin"><b>B</b></button>
+                  <button type="button" data-cmd="italic" title="Qiya"><em>I</em></button>
+                  <button type="button" data-cmd="underline" title="Tagiga chizilgan"><u>U</u></button>
+                  <button type="button" data-cmd="insertUnorderedList" title="Nuqtali ro'yxat" aria-label="Nuqtali ro'yxat"><i data-icon="ul"></i></button>
+                  <button type="button" data-cmd="insertOrderedList" title="Raqamli ro'yxat" aria-label="Raqamli ro'yxat"><i data-icon="ol"></i></button>
+                  <button type="button" data-cmd="createLink" title="Havola" aria-label="Havola qo'shish"><i data-icon="link"></i></button>
+                  <button type="button" data-cmd="insertImage" title="Rasm" aria-label="Rasm qo'shish"><i data-icon="image"></i></button>
+                </div>
+                <div class="text" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="desc-label" data-placeholder="Kino haqida batafsil ma'lumot..." data-empty="true"></div>
+              </div>
+              <small class="error"></small>
+            </div>
+
+            <div class="grid-3 uploads">
+              <div class="field">
+                <span>Poster yuklash</span>
+                <label class="drop" id="poster-drop">
+                  <input type="file" id="poster-file" accept="image/jpeg,image/png,image/webp">
+                  <span class="drop-empty"><i data-icon="image"></i>Rasm tanlash<small>(JPG, PNG)</small></span>
+                  <span class="drop-full" hidden><img alt="Tanlangan poster"><small></small></span>
+                </label>
+                <button type="button" class="clear" data-action="clear-poster" hidden aria-label="Posterni olib tashlash"><i data-icon="close"></i></button>
+              </div>
+              <div class="field">
+                <span>Video yuklash</span>
+                <label class="drop" id="video-drop">
+                  <input type="file" id="video-file" accept="video/mp4,video/webm,.mp4,.webm,.mkv">
+                  <span class="drop-empty"><i data-icon="play"></i>Video tanlash<small>(MP4, 50 MB gacha)</small></span>
+                  <span class="drop-full" hidden><i data-icon="check"></i><b></b><small></small></span>
+                </label>
+                <button type="button" class="clear" data-action="clear-video" hidden aria-label="Videoni olib tashlash"><i data-icon="close"></i></button>
+              </div>
+              <div class="field link-field">
+                <span>yoki havola</span>
+                <div class="drop linkbox">
+                  <i data-icon="link"></i>
+                  <input type="url" name="havola" placeholder="https://... (video)" aria-label="Video havolasi (MP4)">
+                  <input type="url" name="youtube" placeholder="YouTube treyler" aria-label="Treyler: YouTube havolasi">
+                </div>
+                <small class="error"></small>
+              </div>
+            </div>
+            <p class="videos" id="videos" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="submit"><i data-icon="rocket"></i><span>Saytga joylash</span></button>
+              <label class="switch"><input type="checkbox" name="hero"><span></span>Slayderda ko'rsatish</label>
+              <button type="button" class="btn ghost" data-action="reset"><i data-icon="refresh"></i><span id="reset-label">Tozalash</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card list-card" id="list-card" data-views="dashboard royxat">
+          <header class="card-head">
+            <h2><i data-icon="film"></i>Kinolar ro'yxati</h2>
+            <label class="search small"><i data-icon="search"></i><input type="search" id="list-search" placeholder="Kinoni qidirish..." aria-label="Ro'yxatdan qidirish" autocomplete="off"></label>
+            <select id="filter" aria-label="Saralash"></select>
+          </header>
+          <ul class="rows" id="rows"></ul>
+          <footer class="pager">
+            <nav id="pages" aria-label="Sahifalar"></nav>
+            <span id="list-total"></span>
+          </footer>
+        </section>
+      </div>
+
+      <div class="row-bottom" data-views="dashboard qoshish yuklamalar">
+        <section class="card" id="uploads-card">
+          <header class="card-head"><h2><i data-icon="cloud"></i>Yuklash jarayoni</h2></header>
+          <ul class="queue" id="queue"></ul>
+        </section>
+        <section class="card storage-card" data-views="dashboard">
+          <header class="card-head"><h2><i data-icon="database"></i>Storage holati</h2></header>
+          <div class="storage">
+            <div class="donut" id="donut"><span id="donut-text">0%</span></div>
+            <div><p>Foydalanilgan</p><strong id="storage-used">0 MB</strong> <small>/ 1 GB</small>
+              <span class="meter violet-meter"><span id="storage-bar"></span></span></div>
+          </div>
+        </section>
+        <section class="card quick" data-views="dashboard">
+          <header class="card-head"><h2><i data-icon="bolt"></i>Tezkor amallar</h2></header>
+          <div class="quick-grid">
+            <button type="button" data-action="all-films"><i data-icon="film"></i>Barcha kinolar</button>
+            <button type="button" data-action="statistics"><i data-icon="chart"></i>Statistika</button>
+            <button type="button" data-action="backup"><i data-icon="download"></i>Zaxira nusxa</button>
+            <button type="button" data-action="settings"><i data-icon="gear"></i>Sozlamalar</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="panels" data-views="sozlamalar" id="settings"></div>
+      <div class="panels" data-views="profil" id="profile"></div>
+    </main>
+  </div>
+</div>
+
+<div class="login" id="login" hidden>
+  <form id="login-form" novalidate>
+    <h1>KinoNur Media</h1>
+    <p>Admin panelga kirish</p>
+    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="username"></label>
+    <label class="field"><span>Parol</span><input type="password" name="password" autocomplete="current-password"></label>
+    <p class="login-error" id="login-error" role="alert" hidden></p>
+    <button type="submit" class="btn primary">Kirish</button>
+    <a href="index.html">← Saytga qaytish</a>
+  </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<noscript><p style="padding:24px">Admin panel uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+
+<script src="data.js?v=7"></script>
+<script src="config.js?v=7"></script>
+<script src="store.js?v=7"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>

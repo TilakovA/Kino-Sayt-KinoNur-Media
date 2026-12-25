@@ -706,6 +706,44 @@ h2 {
   inset: 0;
 }
 
+/* Admin paneldan yuklangan poster */
+.own-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.own-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.own-art .own-blur {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .own-art .own-blur {
+    display: block;
+    filter: blur(36px) brightness(0.55);
+    transform: scale(1.2);
+  }
+
+  .own-art .own-img {
+    z-index: 1;
+    inset: 88px 8vw auto auto;
+    width: auto;
+    height: calc(100% - 148px);
+    aspect-ratio: 2 / 3;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+}
+
 .backdrop::after {
   content: "";
   position: absolute;
@@ -736,6 +774,40 @@ h2 {
   color: #dcdce4;
   font-size: 16px;
   line-height: 1.7;
+}
+
+.lead {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.lead > * {
+  margin: 0 0 10px;
+}
+
+.lead > :last-child {
+  margin-bottom: 0;
+}
+
+.lead ul,
+.lead ol {
+  padding-left: 22px;
+}
+
+.lead a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.lead img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Slayder bo'sh bo'lsa, sahifa menyu ostida qolmasin */
+.hero[hidden] + .wrap {
+  padding-top: calc(72px + env(safe-area-inset-top));
 }
 
 .pills {
@@ -1223,7 +1295,10 @@ textarea:focus {
   }
 
   .slide-text {
-    display: block;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
     color: #d9d9e2;
   }
 

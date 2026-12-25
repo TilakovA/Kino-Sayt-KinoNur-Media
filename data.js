@@ -1,5 +1,10 @@
 /* ==========================================================
-   KINOLAR RO'YXATI: yangi kino qo'shish uchun shu faylni o'zgartiring.
+   NAMUNA KINOLAR. Kinolarni admin panelda (admin.html) qo'shing.
+   Panelga Supabase ulanib, birinchi kino joylangach, sayt shu namunalar
+   o'rniga panelingizdagi kinolarni ko'rsatadi. Aloqa va yangiliklar
+   shu faylning pastida o'zgartiriladi.
+
+   Namunalarni qo'lda o'zgartirmoqchi bo'lsangiz:
 
    1. Rasmlarni images/ papkasiga qo'ying:
         kino-nomi.webp       (poster, 2:3)

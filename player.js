@@ -4,7 +4,7 @@
    Tomosha sahifasi: sifat, tezlik, 10 soniya, davom ettirish.
    script.js dan keyin ulanadi.
    ========================================================== */
-(() => {
+siteReady.then(() => {
   const root = $("#tomosha");
   const id = new URLSearchParams(location.search).get("id");
   const film = id ? byId(id) : null;
@@ -252,4 +252,4 @@
   }
   load(choice === "auto" ? autoQuality() : choice, { at, play: false });
   paintSaveButtons();
-})();
+});

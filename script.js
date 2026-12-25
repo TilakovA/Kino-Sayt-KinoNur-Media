@@ -8,11 +8,24 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const esc = (text) =>
   String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const byId = (id) => FILMS.find((film) => film.id === id);
-const art = (film, kind = "") => `images/${film.id}${kind}.webp`;
+// Admin paneldan yuklangan poster bo'lsa o'sha, bo'lmasa images/ dagi rasm
+const art = (film, kind = "") => (film.poster ? esc(film.poster) : `images/${film.id}${kind}.webp`);
 const filmLink = (film) => `film.html?id=${encodeURIComponent(film.id)}`;
 const watchLink = (film) => `tomosha.html?id=${encodeURIComponent(film.id)}`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = window.matchMedia("(hover: hover)");
+
+/* ---------- Admin paneldagi kinolar (store.js) ---------- */
+// Panelda o'z kinolaringiz bo'lsa, data.js dagi namunalar o'rniga shular chiqadi
+const siteReady = Store.publicFilms()
+  .then((films) => {
+    if (!films) return;
+    const order = [...HAFTA];
+    const week = films.filter((f) => f.hafta).map((f) => f.id);
+    FILMS.splice(0, FILMS.length, ...films);
+    HAFTA.splice(0, HAFTA.length, ...week.sort((a, b) => order.indexOf(a) - order.indexOf(b)));
+  })
+  .catch(() => {});
 
 /* ---------- Ikonkalar ---------- */
 const ICONS = {
@@ -183,7 +196,7 @@ function renderChrome() {
   const header = document.createElement("header");
   header.className = "topbar";
   header.innerHTML = `
-    ${["film", "tomosha", "admin"].includes(page) ? `<a class="round" href="index.html" data-back aria-label="Orqaga">${icon("left")}</a>` : ""}
+    ${["film", "tomosha"].includes(page) ? `<a class="round" href="index.html" data-back aria-label="Orqaga">${icon("left")}</a>` : ""}
     <a class="logo" href="index.html">Kino<span>Nur</span></a>
     <nav class="topnav" aria-label="Asosiy menyu">
       ${links.map((l) => `<a href="${l.href}" data-nav="${l.key}">${l.label}</a>`).join("")}
@@ -248,10 +261,19 @@ function trailerCard(film) {
 }
 
 function picture(film, eager) {
+  const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  // Yuklangan poster tik bo'ladi: keng ekranda kesilmasdan, o'ng tomonda ko'rsatiladi
+  if (film.poster) {
+    return `
+    <div class="own-art">
+      <img class="own-blur" src="${art(film)}" alt="">
+      <img class="own-img" src="${art(film)}" alt="" ${load}>
+    </div>`;
+  }
   return `
     <picture>
       <source media="(min-width: 760px)" srcset="${art(film, "-wide")}">
-      <img src="${art(film, "-tall")}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      <img src="${art(film, "-tall")}" alt="" ${load}>
     </picture>`;
 }
 
@@ -302,6 +324,8 @@ function renderContact() {
 /* ---------- Bosh sahifa ---------- */
 function initHero(root) {
   const films = FILMS.filter((f) => f.hero);
+  root.hidden = !films.length;
+  if (!films.length) return;
   root.innerHTML = `
     ${films
       .map(
@@ -309,12 +333,14 @@ function initHero(root) {
       <article class="slide">
         ${picture(f, i === 0)}
         <div class="slide-body">
-          <span class="tag">${f.til ? esc(f.til) : "Yangi treyler"}</span>
+          <span class="tag">${f.kelish ? "Tez kunda" : f.til ? esc(f.til) : "Yangi treyler"}</span>
           <h2>${esc(f.nom)}</h2>
           <p class="slide-meta">${esc(f.janr)} · ${f.yil}</p>
-          <p class="slide-text">${esc(f.tavsif)}</p>
+          <p class="slide-text">${esc(Store.plainText(f.tavsif))}</p>
           <div class="actions">
-            <button type="button" class="btn btn-primary" data-play="${f.id}">${icon("play")}<span>Treyler</span></button>
+            ${f.youtube
+              ? `<button type="button" class="btn btn-primary" data-play="${f.id}">${icon("play")}<span>Treyler</span></button>`
+              : f.video ? `<a class="btn btn-primary" href="${watchLink(f)}">${icon("play")}<span>Ko'rish</span></a>` : ""}
             <button type="button" class="btn btn-glass" data-save="${f.id}"></button>
             <a class="btn btn-glass" href="${filmLink(f)}">Batafsil</a>
           </div>
@@ -383,10 +409,13 @@ function renderHome() {
     tezkunda: FILMS.filter((f) => f.kelish).map(card),
   };
   Object.entries(rails).forEach(([name, items]) => {
-    $(`[data-rail="${name}"]`).innerHTML = items.join("");
+    const rail = $(`[data-rail="${name}"]`);
+    rail.innerHTML = items.join("");
+    rail.closest(".section").hidden = !items.length;
   });
 
   const genres = [...new Set(FILMS.map((f) => f.janr))];
+  $("#janrlar").hidden = !genres.length;
   $("#janr-grid").innerHTML = genres
     .map((genre) => {
       const film = FILMS.find((f) => f.janr === genre);
@@ -446,11 +475,12 @@ function renderFilm() {
   root.innerHTML = `
     <section class="backdrop">${picture(film, true)}</section>
     <div class="wrap film-body">
-      <span class="tag">${film.kelish ? `Tez kunda: ${esc(film.kelish)}` : film.til ? esc(film.til) : "Treyler"}</span>
+      <span class="tag">${film.kelish ? (film.kelish === "Tez kunda" ? "Tez kunda" : `Tez kunda: ${esc(film.kelish)}`) : film.til ? esc(film.til) : "Treyler"}</span>
       <h1>${esc(film.nom)}</h1>
       <ul class="pills">
         <li>${esc(film.janr)}</li>
         <li>${film.yil}</li>
+        ${film.davomiyligi ? `<li>${Number(film.davomiyligi)} daqiqa</li>` : ""}
         ${film.til ? `<li>${esc(film.til)}</li>` : ""}
       </ul>
       <div class="actions">
@@ -459,7 +489,7 @@ function renderFilm() {
         <button type="button" class="btn btn-glass" data-save="${film.id}"></button>
         <button type="button" class="btn btn-glass" data-share="${film.id}">${icon("share")}<span>Ulashish</span></button>
       </div>
-      <p class="lead">${esc(film.tavsif)}</p>
+      <div class="lead">${Store.cleanHtml(film.tavsif)}</div>
 
       ${film.video ? "" : `
       <section class="section">
@@ -467,10 +497,11 @@ function renderFilm() {
         <p class="panel muted">Rasmiy platforma havolasi tez orada qo'shiladi.</p>
       </section>`}
 
+      ${similar.length ? `
       <section class="section">
         <div class="section-head"><h2>O'xshash kinolar</h2></div>
         <div class="rail">${similar.map(card).join("")}</div>
-      </section>
+      </section>` : ""}
 
       <section class="section">
         <h2>Izohlar</h2>
@@ -601,7 +632,18 @@ document.addEventListener("submit", (event) => {
 renderChrome();
 
 const pages = { bosh: renderHome, film: renderFilm, qidiruv: renderSearch, profil: renderSaved };
-pages[document.body.dataset.page]?.();
+siteReady.then(() => {
+  pages[document.body.dataset.page]?.();
+  paintSaveButtons();
+  initReveal();
 
-paintSaveButtons();
-initReveal();
+  // Sinov rejimida o'zgarishlar boshqalarga ko'rinmasligini bir marta eslatamiz
+  if (!Store.hasLocalChanges()) return;
+  try {
+    if (sessionStorage.getItem("kinonur:sinov-eslatma")) return;
+    sessionStorage.setItem("kinonur:sinov-eslatma", "1");
+  } catch {
+    return;
+  }
+  toast("Sinov rejimi: o'zgarishlar faqat shu brauzerda ko'rinadi");
+});
